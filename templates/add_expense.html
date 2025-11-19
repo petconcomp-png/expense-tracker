@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Add Expense</h1>
+<form method="POST" class="form-frame">
+  <label>Date <input type="date" name="date" value="{{ (None) }}" /></label>
+
+ <label>Category
+    <input type="text" name="category" placeholder="Enter category (e.g., Food, Fuel, Shopping)" required>
+</label>
+
+
+  <label>Item <input type="text" name="item" placeholder="eg: Rice, Vegetables"></label>
+  <label>Description <textarea name="description" rows="3" placeholder="Details..."></textarea></label>
+  <label>Amount <input type="number" step="0.01" name="amount" required></label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-glow">Add Expense</button>
+    <a href="{{ url_for('dashboard') }}" class="btn-ghost">Cancel</a>
+  </div>
+</form>
+{% endblock %}

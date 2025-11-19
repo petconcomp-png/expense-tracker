@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<!-- 🔍 Search By Date -->
+<form method="GET" action="{{ url_for('search_expense') }}" class="search-box" style="margin-bottom: 20px;">
+    <label style="font-weight: bold;">
+        Search by Date:
+        <input type="date" name="date" required style="padding: 5px; margin-left: 8px;">
+    </label>
+    <button type="submit" class="btn-reset" style="margin-left: 10px;">Search</button>
+</form>
+
+<!-- Toggle for Daily Budget -->
+<form method="POST" action="{{ url_for('toggle_budget') }}" style="margin-bottom: 20px;">
+    <label style="font-weight: bold; cursor: pointer;">
+        <input type="checkbox" name="show_budget" {% if show_budget %}checked{% endif %} onchange="this.form.submit()">
+        Show Today's Budget
+    </label>
+</form>
+
+<div class="cards">
+
+  <!-- Today's Total Expense -->
+  <div class="card">
+    <h3>Today's Expense</h3>
+    <div class="big">
+      {{ '{:,.2f}'.format(today_total) }}
+    </div>
+  </div>
+
+  <!-- Daily Budget (conditionally shown) -->
+  {% if show_budget %}
+  <div class="card">
+    <h3>Today's Budget</h3>
+
+    {% if todays_budget %}
+      <div class="big">
+        {{ '{:,.2f}'.format(todays_budget.remaining_budget) }} 
+        / 
+        {{ '{:,.2f}'.format(todays_budget.daily_budget) }}
+      </div>
+    {% else %}
+      <div class="muted">No budget set for today</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Quick Notes -->
+  <div class="card">
+    <h3>Quick Notes</h3>
+    <textarea rows="4" class="description-box" placeholder="Write notes or reminders for today..."></textarea>
+  </div>
+
+</div>
+
+<!-- Recent Expenses -->
+<h2>Recent Expenses</h2>
+
+<table class="nice-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Category</th>
+      <th>Item</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for e in recent %}
+      <tr>
+        <td>{{ e.date }}</td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.item }}</td>
+        <td>{{ e.description }}</td>
+        <td>{{ '{:,.2f}'.format(e.amount) }}</td>
+
+        <!-- DELETE BUTTON -->
+        <td>
+          <a 
+            href="/delete_expense/{{ e.id }}" 
+            onclick="return confirm('Are you sure you want to delete this expense?');"
+            class="btn-delete"
+          >
+            Delete
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Daily Budget (conditionally shown) -->
+{% if show_budget %}
+<div class="card" style="margin-top: 20px;">
+    <h3>Today's Budget</h3>
+
+    {% if todays_budget %}
+      <div class="big">
+        {{ '{:,.2f}'.format(todays_budget.remaining_budget) }} 
+        / 
+        {{ '{:,.2f}'.format(todays_budget.daily_budget) }}
+      </div>
+
+      <!-- RESET BUDGET BUTTON -->
+      <form method="POST" action="{{ url_for('reset_budget_route') }}" style="margin-top: 10px;">
+          <button type="submit" class="btn-reset">Reset Budget</button>
+      </form>
+
+    {% else %}
+      <div class="muted">No budget set for today</div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- Styles -->
+<style>
+  .search-box input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .btn-delete {
+    padding: 6px 12px;
+    background: #d9534f;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .btn-delete:hover {
+    background: #c9302c;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .card {
+    flex: 1 1 250px;
+    padding: 20px;
+    background: #f9f9f900;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+  .big {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .muted {
+    color: #ffffff;
+    font-style: italic;
+  }
+  .description-box {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #cccccc00;
+    resize: none;
+  }
+  .nice-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .nice-table th, .nice-table td {
+    padding: 10px;
+    border: 1px solid #dddddd00;
+    text-align: left;
+  }
+  .nice-table th {
+    background-color: #f2f2f200;
+  }
+  .btn-reset {
+    padding: 6px 12px;
+    background: #0275d8;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .btn-reset:hover {
+    background: #025aa5;
+  }
+</style>
+
+{% endblock %}

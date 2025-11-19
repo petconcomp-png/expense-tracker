@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Set Monthly Budget</h1>
+
+<form method="POST" class="form-frame">
+
+  <!-- Full Date (Day-Month-Year) -->
+  <label>
+    Date
+    <input type="date" name="month" required>
+  </label>
+
+  <label>
+    Total Amount
+    <input type="number" name="amount" step="0.01" required>
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-glow">Set Budget</button>
+  </div>
+
+</form>
+
+{% endblock %}

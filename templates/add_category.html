@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Add Category</h1>
+<form method="POST" class="form-frame">
+  <label>Category Name <input type="text" name="category" required></label>
+  <div class="form-actions">
+    <button class="btn-glow" type="submit">Add</button>
+  </div>
+</form>
+
+<h3>Existing Categories</h3>
+<ul>
+  {% for c in categories %}
+    <li>{{c}}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

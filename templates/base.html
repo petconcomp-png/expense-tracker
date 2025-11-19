@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Daily Expense Manager</title>
+  <link rel="stylesheet" href="static/css/style.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="{{ url_for('dashboard') }}" class="brand">Expense ✦ Manager</a>
+    <div class="navlinks">
+      <a href="{{ url_for('add_expense_route') }}" class="btn-glow">Add Expense</a>
+      <a href="{{ url_for('add_category_route') }}" class="btn-outline">Add Category</a>
+      <a href="{{ url_for('add_budget_route') }}" class="btn-outline">Set Budget</a>
+      <a href="{{ url_for('export_excel') }}" class="btn-ghost">Export Excel</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}<div>{{m}}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
